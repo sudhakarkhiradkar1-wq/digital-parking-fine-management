@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">SUMMARY</p><h1>Fine collection report</h1><p>Overview of recorded penalties and payment status.</p></section>
+<section class="stats report-stats">
+<article class="stat"><span>Total violations</span><strong>{{ total_count }}</strong></article>
+<article class="stat"><span>Total fines assessed</span><strong>₹{{ "{:,.0f}".format(total_fine) }}</strong></article>
+<article class="stat paid"><span>Paid amount</span><strong>₹{{ "{:,.0f}".format(paid) }}</strong></article>
+<article class="stat unpaid"><span>Unpaid amount</span><strong>₹{{ "{:,.0f}".format(unpaid) }}</strong></article>
+</section>
+<section class="panel"><h2>Fine rates used in this project</h2><div class="rate-list"><div>No Parking <b>₹500</b></div><div>Parking Overstay <b>₹300</b></div><div>No Parking Permit <b>₹1,000</b></div><div>Wrong Parking <b>₹700</b></div></div><p class="note">These are sample academic-project rates, not official government penalty rates.</p></section>
+{% endblock %}

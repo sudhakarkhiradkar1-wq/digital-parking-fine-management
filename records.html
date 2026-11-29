@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading"><p class="eyebrow">DATABASE</p><h1>Violation records</h1><p>Search, update payment status or remove a record.</p></section>
+<form class="search" method="get"><input name="q" value="{{ q }}" placeholder="Search by vehicle number"><button class="btn primary">Search</button><a class="btn secondary" href="{{ url_for('records') }}">Clear</a></form>
+<section class="panel"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Vehicle</th><th>Owner</th><th>Violation</th><th>Fine</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.id }}</td><td class="strong">{{ r.vehicle }}</td><td>{{ r.owner }}</td><td>{{ r.violation }}</td><td>₹{{ "{:,.0f}".format(r.fine) }}</td><td><span class="pill {{ r.status|lower }}">{{ r.status }}</span></td><td class="actions">
+{% if r.status != 'Paid' %}<form method="post" action="{{ url_for('pay', record_id=r.id) }}"><button class="small-btn green">Mark paid</button></form>{% endif %}
+<form method="post" action="{{ url_for('delete', record_id=r.id) }}" onsubmit="return confirm('Delete this record?')"><button class="small-btn red">Delete</button></form>
+</td></tr>{% else %}<tr><td colspan="7" class="empty">No matching records found.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
